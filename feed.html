@@ -1,1 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chalkline — Campus Ecosystem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* =========================================================
+   CHALKLINE DESIGN SYSTEM — EXACT TOKENS & COMPONENT RULES
+   ========================================================= */
+:root {
+  --bg-canvas: #F7F8F5;
+  --surface-card: #FFFFFF;
+  --border-subtle: #E5EBE7;
+  --switcher-bg: #E8EFEA;
 
+  --green-primary: #15803D;
+  --green-forest: #0F5132;
+  --lime-accent: #84CC16;
+  --mint-tint: #DCFCE7;
+
+  --ink-primary: #11181C;
+  --ink-secondary: #52606D;
+
+  --amber-warn: #F59E0B;
+  --amber-tint: #FEF3C7;
+  --red-alert: #DC2626;
+  --red-tint: #FEE2E2;
+
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 8px rgba(17, 24, 28, 0.04);
+  --nav-height: 64px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #E6ECE8;
+  color: var(--ink-primary);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* Centered Mobile-First App Shell (430px max width on desktop) */
+.app-shell {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 32px rgba(17, 24, 28, 0.08);
+}
+
+/* =========================================================
+   TOP HEADER BAR
+   ========================================================= */
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: rgba(247, 248, 245, 0.94);
+  backdrop-filter: blur(10px);
+  padding: 12px 16px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status-pill-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  background-color: var(--mint-tint);
+  display: grid;
+  place-items: center;
+}
+
+.status-dot-inner {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--green-primary);
+}
+
+.brand-wordmark {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--green-forest);
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.brand-underline {
+  width: 100%;
+  height: 2px;
+  background-color: var(--green-forest);
+  border-radius: 2px;
+  margin-top: 3px;
+}
+
+.header-avatar-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-subtle);
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+}
+
+.header-avatar-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =========================================================
+   MAIN CONTENT & 3-TAB SEGMENTED SWITCHER
+   ========================================================= */
+.main-content {
+  flex: 1;
+  padding: 4px 14px calc(var(--nav-height) + 84px);
+}
+
+.segmented-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background-color: var(--switcher-bg);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+  margin-bottom: 10px;
+}
+
+.segment-tab {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 6px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.segment-tab.active {
+  background-color: var(--green-primary);
+  color: #FFFFFF;
+}
+
+.feed-context-bar {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  padding: 0 4px 8px;
+}
+
+.feed-context-bar strong {
+  color: var(--green-forest);
+  font-weight: 600;
+}
+
+/* =========================================================
+   TEXT THREAD CARD ANATOMY (AIRY, NOT CROWDED)
+   ========================================================= */
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.post-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.post-author-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.avatar-38 {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: var(--switcher-bg);
+}
+
+.author-text {
+  min-width: 0;
+}
+
+.author-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.author-handle {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+
+.follow-pill-btn {
+  border: 1px solid #CBD5CE;
+  background-color: #FFFFFF;
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.follow-pill-btn.following {
+  background-color: var(--mint-tint);
+  border-color: var(--mint-tint);
+  color: var(--green-forest);
+}
+
+/* School & Department Pill Badge */
+.school-pill {
+  display: inline-block;
+  margin-top: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background-color: var(--mint-tint);
+  color: var(--green-forest);
+}
+
+.school-pill.lime {
+  background-color: var(--lime-accent);
+  color: var(--ink-primary);
+}
+
+/* Post Body Copy */
+.post-body {
+  margin-top: 9px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink-primary);
+  white-space: pre-line;
+}
+
+.hashtag {
+  color: var(--green-primary);
+  font-weight: 500;
+}
+
+/* =========================================================
+   COMPACT MEDIA & VIDEO (NEVER FULL-SCREEN)
+   ========================================================= */
+.post-media-box {
+  margin-top: 10px;
+  width: 100%;
+  max-height: 210px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  position: relative;
+  background-color: #EEF2EF;
+}
+
+.post-media-box img,
+.post-media-box video {
+  width: 100%;
+  height: 195px;
+  max-height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+.video-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(17, 24, 28, 0.75);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+}
+
+/* =========================================================
+   INTERACTIVE POLL INSIDE CARD
+   ========================================================= */
+.poll-box {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.poll-option {
+  width: 100%;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-canvas);
+  border-radius: 10px;
+  padding: 8px 10px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.poll-option:hover {
+  border-color: var(--green-primary);
+}
+
+.poll-option.selected {
+  border-color: var(--green-primary);
+  background-color: #F2FBF5;
+}
+
+.poll-option-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  margin-bottom: 5px;
+}
+
+.poll-option-pct {
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.poll-bar-track {
+  width: 100%;
+  height: 6px;
+  background-color: #E2E8E4;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.poll-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-primary), var(--lime-accent));
+  border-radius: var(--radius-pill);
+  transition: width 0.3s ease;
+}
+
+.poll-meta {
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+/* =========================================================
+   CARD ACTION ROW
+   ========================================================= */
+.post-actions {
+  margin-top: 12px;
+  padding-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.actions-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.action-btn {
+  border: none;
+  background: none;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 2px 0;
+  transition: color 0.15s ease, transform 0.1s ease;
+}
+
+.action-btn:active {
+  transform: scale(0.94);
+}
+
+.action-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.75;
+}
+
+.action-btn.liked {
+  color: var(--red-alert);
+}
+
+.action-btn.liked svg {
+  fill: var(--red-alert);
+  stroke: var(--red-alert);
+}
+
+.action-btn.bookmarked {
+  color: var(--green-primary);
+}
+
+.action-btn.bookmarked svg {
+  fill: var(--green-primary);
+  stroke: var(--green-primary);
+}
+
+/* =========================================================
+   FLOATING ACTION BUTTON (+)
+   ========================================================= */
+.fab-btn {
+  position: fixed;
+  bottom: calc(var(--nav-height) + 16px);
+  right: max(16px, calc(50vw - 215px + 16px));
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--lime-accent);
+  color: var(--ink-primary);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(15, 81, 50, 0.22);
+  cursor: pointer;
+  z-index: 25;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.fab-btn:hover {
+  transform: translateY(-2px);
+}
+
+.fab-btn:active {
+  transform: scale(0.95);
+}
+
+/* =========================================================
+   FIXED 64PX BOTTOM NAVIGATION BAR
+   ========================================================= */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  height: var(--nav-height);
+  background-color: #FFFFFF;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  z-index: 30;
+}
+
+.nav-item {
+  border: none;
+  background: none;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  height: 100%;
+}
+
+.nav-item.active {
+  color: var(--green-primary);
+  font-weight: 600;
+}
+
+.nav-icon {
+  width: 21px;
+  height: 21px;
+}
+
+.nav-icon-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.unread-badge {
+  position: absolute;
+  top: -4px;
+  right: -7px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--lime-accent);
+  color: var(--ink-primary);
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* =========================================================
+   CREATE POST COMPOSER MODAL
+   ========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 28, 0.45);
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.composer-sheet {
+  width: 100%;
+  max-width: 430px;
+  background-color: var(--bg-canvas);
+  border-radius: 22px 22px 0 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: slideUp 0.2s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.composer-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.composer-top-bar h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.text-cancel-btn {
+  border: none;
+  background: none;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-primary-pill {
+  border: none;
+  background-color: var(--green-primary);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.btn-primary-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.composer-author-card,
+.composer-input-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 12px 14px;
+}
+
+.composer-author-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auto-route-banner {
+  margin-top: 10px;
+  background-color: var(--switcher-bg);
+  color: var(--green-forest);
+  font-size: 11.5px;
+  padding: 7px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.composer-input-card textarea {
+  width: 100%;
+  min-height: 135px;
+  border: none;
+  resize: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-primary);
+}
+
+.char-counter {
+  text-align: right;
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.composer-footer-controls {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 12px 14px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.toggle-row input {
+  display: none;
+}
+
+.toggle-track {
+  width: 42px;
+  height: 24px;
+  background-color: #CBD5CE;
+  border-radius: var(--radius-pill);
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+
+.toggle-track::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.2s ease;
+}
+
+.toggle-row input:checked + .toggle-track {
+  background-color: var(--green-primary);
+}
+
+.toggle-row input:checked + .toggle-track::after {
+  transform: translateX(18px);
+}
+
+/* Placeholder & Toast */
+.placeholder-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 24px 18px;
+  text-align: center;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge-mint {
+  background-color: var(--mint-tint);
+  color: var(--green-forest);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.placeholder-card p {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+.toast {
+  position: fixed;
+  bottom: calc(var(--nav-height) + 78px);
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background-color: var(--green-forest);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 60;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header Bar -->
+    <header class="top-header">
+      <div class="status-pill-icon" title="Online on Campus">
+        <span class="status-dot-inner"></span>
+      </div>
+
+      <h1 class="brand-wordmark">
+        Chalkline
+        <span class="brand-underline"></span>
+      </h1>
+
+      <button class="header-avatar-btn" id="profileShortcutBtn" aria-label="Your Profile">
+        <img
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face"
+          alt="Chidi Okafor"
+        />
+      </button>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="main-content" id="mainContent">
+      <!-- Home View -->
+      <section id="homeView" class="view-section active">
+        <!-- 3-Tab Segmented Switcher -->
+        <div class="segmented-switcher" role="tablist" aria-label="Feed filter">
+          <button class="segment-tab" role="tab" data-feed="for_you" aria-selected="false">
+            For You
+          </button>
+          <button class="segment-tab" role="tab" data-feed="following" aria-selected="false">
+            Following
+          </button>
+          <button class="segment-tab active" role="tab" data-feed="my_campus" aria-selected="true">
+            My Campus
+          </button>
+        </div>
+
+        <!-- Subtle Campus Context Bar -->
+        <div class="feed-context-bar" id="feedContextBar">
+          Showing posts from <strong>UNIBEN</strong> students
+        </div>
+
+        <!-- Dynamic Feed Stream -->
+        <div class="feed-list" id="feedList" aria-live="polite"></div>
+      </section>
+
+      <!-- Placeholder Views for Other Tabs (To be built in Steps 2 & 3) -->
+      <section id="placeholderView" class="view-section" hidden>
+        <div class="placeholder-card">
+          <span class="badge-mint" id="placeholderBadge">Coming Next</span>
+          <h2 id="placeholderTitle">Messages</h2>
+          <p id="placeholderDesc">
+            Ready to build out in the next step using the exact Chalkline design system.
+          </p>
+          <button class="btn-primary-pill" id="backToHomeBtn">Back to Home Feed</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Action Button (+) -->
+    <button class="fab-btn" id="openComposerBtn" aria-label="Create new post">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+
+    <!-- Fixed 64px Bottom Navigation Bar (5 Tabs) -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button class="nav-item active" data-nav="home">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z" />
+          <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z" />
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button class="nav-item" data-nav="messages">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6l2.5-3.5H19a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v8.5a2 2 0 002 2h.5L4 20z" />
+        </svg>
+        <span>Messages</span>
+      </button>
+
+      <button class="nav-item" data-nav="forum">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L2 8l10 5 10-5-10-5z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 10.5v5.25c0 1.8 2.69 3.25 6 3.25s6-1.45 6-3.25V10.5" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 9v6" />
+        </svg>
+        <span>School Forum</span>
+      </button>
+
+      <button class="nav-item" data-nav="notifications">
+        <span class="nav-icon-wrap">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.17V11a6 6 0 10-12 0v3.17c0 .53-.21 1.04-.59 1.42L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+          </svg>
+          <span class="unread-badge" id="notifBadge">3</span>
+        </span>
+        <span>Notifications</span>
+      </button>
+
+      <button class="nav-item" data-nav="profile">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 7.5a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 19.5a7.5 7.5 0 0115 0" />
+        </svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Create Post Modal Sheet -->
+  <div class="modal-backdrop" id="composerModal" hidden>
+    <div class="composer-sheet" role="dialog" aria-modal="true" aria-labelledby="composerTitle">
+      <div class="composer-top-bar">
+        <button class="text-cancel-btn" id="closeComposerBtn">Cancel</button>
+        <h2 id="composerTitle">Create Post</h2>
+        <button class="btn-primary-pill" id="submitPostBtn" disabled>Post</button>
+      </div>
+
+      <div class="composer-author-card">
+        <div class="composer-author-row">
+          <img
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face"
+            alt="Chidi Okafor"
+            class="avatar-38"
+          />
+          <div>
+            <div class="author-name">Chidi Okafor</div>
+            <div class="author-handle">@chidi_dev</div>
+          </div>
+        </div>
+        <span class="school-pill lime">UNIBEN • Computer Science</span>
+        <div class="auto-route-banner">
+          Posting to Public Feed • Auto-tagged for <strong>UNIBEN Campus</strong>
+        </div>
+      </div>
+
+      <div class="composer-input-card">
+        <textarea
+          id="postTextarea"
+          maxlength="500"
+          placeholder="What's happening on campus right now?"
+        ></textarea>
+        <div class="char-counter" id="charCounter">0 / 500</div>
+      </div>
+
+      <div class="composer-footer-controls">
+        <label class="toggle-row">
+          <span>Allow Comments</span>
+          <input type="checkbox" id="allowCommentsToggle" checked />
+          <span class="toggle-track"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+// =========================================================
+// CHALKLINE HOME FEED — STATE, ROUTING & INTERACTIVITY
+// =========================================================
+
+const currentUser = {
+  id: "usr_chidi",
+  name: "Chidi Okafor",
+  handle: "@chidi_dev",
+  university_id: "UNIBEN",
+  department: "Computer Science",
+  avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face",
+};
+
+// Sample dataset structured to mirror your future Supabase `posts` table
+let posts = [
+  {
+    id: "post_1",
+    authorId: "usr_chidi",
+    authorName: "Chidi Okafor",
+    handle: "@chidi_dev",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face",
+    university_id: "UNIBEN",
+    department: "Computer Science",
+    badgeStyle: "lime",
+    timestamp: "12m",
+    body: "Just registered for the tech hackathon! Team UNIBEN is ready. #Tech #UNIBEN",
+    media: {
+      type: "image",
+      url: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80",
+      alt: "Students collaborating with laptops at a hackathon",
+    },
+    likes: 10,
+    liked: false,
+    comments: 22,
+    bookmarked: false,
+    following: true,
+    allowComments: true,
+  },
+  {
+    id: "post_2",
+    authorId: "usr_zainab",
+    authorName: "Zainab Bello",
+    handle: "@zainab_law",
+    avatar: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=120&h=120&fit=crop&crop=face",
+    university_id: "UNILAG",
+    department: "Law",
+    badgeStyle: "mint",
+    timestamp: "38m",
+    body: "Where is the best spot for late-night reading at UNILAG? I need tips! 📚",
+    poll: {
+      selectedIndex: 0,
+      options: [
+        { label: "Main Library", votes: 45 },
+        { label: "Law Faculty Lounge", votes: 30 },
+        { label: "Cafe", votes: 25 },
+      ],
+    },
+    likes: 14,
+    liked: false,
+    comments: 9,
+    bookmarked: false,
+    following: true,
+    allowComments: true,
+  },
+  {
+    id: "post_3",
+    authorId: "usr_efe",
+    authorName: "Efe Osagie",
+    handle: "@efe_builds",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=face",
+    university_id: "UNIBEN",
+    department: "Computer Science",
+    badgeStyle: "mint",
+    timestamp: "1h",
+    body: "First few days at UNIBEN Computer Science. The courses seem challenging already, but the faculty is supportive! #UNIBEN #ComputerScience #Tech",
+    likes: 19,
+    liked: true,
+    comments: 6,
+    bookmarked: false,
+    following: false,
+    allowComments: true,
+  },
+  {
+    id: "post_4",
+    authorId: "usr_tunde",
+    authorName: "Tunde Adeyemi",
+    handle: "@tunde_eng",
+    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&h=120&fit=crop&crop=face",
+    university_id: "OAU",
+    department: "Mechanical Eng",
+    badgeStyle: "mint",
+    timestamp: "2h",
+    body: "Working on my first mechanical engineering project at OAU! Designing a solar-powered fan. Excited for the challenge.\n\n#OAU #MechanicalEng #Engineering #Innovation",
+    likes: 10,
+    liked: false,
+    comments: 4,
+    bookmarked: true,
+    following: false,
+    allowComments: true,
+  },
+];
+
+let activeFeedTab = "my_campus";
+
+// DOM Elements
+const feedListEl = document.getElementById("feedList");
+const feedContextBarEl = document.getElementById("feedContextBar");
+const segmentTabs = document.querySelectorAll(".segment-tab");
+const navItems = document.querySelectorAll(".nav-item");
+const homeView = document.getElementById("homeView");
+const placeholderView = document.getElementById("placeholderView");
+const fabBtn = document.getElementById("openComposerBtn");
+
+// Composer Modal Elements
+const composerModal = document.getElementById("composerModal");
+const closeComposerBtn = document.getElementById("closeComposerBtn");
+const postTextarea = document.getElementById("postTextarea");
+const charCounter = document.getElementById("charCounter");
+const submitPostBtn = document.getElementById("submitPostBtn");
+const allowCommentsToggle = document.getElementById("allowCommentsToggle");
+const toastEl = document.getElementById("toast");
+
+// Helper: Highlight #hashtags in Chalkline green
+function formatPostBody(text) {
+  const escaped = text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+  return escaped.replace(/(#[A-Za-z0-9_]+)/g, '<span class="hashtag">$1</span>');
+}
+
+// Helper: Show subtle feedback toast
+let toastTimer;
+function showToast(message) {
+  toastEl.textContent = message;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+}
+
+// Backend Feed Routing Rule:
+// - for_you: all verified students across all universities
+// - following: posts from followed students across any school
+// - my_campus: WHERE post.university_id == currentUser.university_id
+function getFilteredPosts() {
+  if (activeFeedTab === "my_campus") {
+    return posts.filter((p) => p.university_id === currentUser.university_id);
+  }
+  if (activeFeedTab === "following") {
+    return posts.filter((p) => p.following || p.authorId === currentUser.id);
+  }
+  return posts;
+}
+
+function updateContextBar() {
+  if (activeFeedTab === "my_campus") {
+    feedContextBarEl.innerHTML = `Showing posts from <strong>${currentUser.university_id}</strong> students`;
+  } else if (activeFeedTab === "following") {
+    feedContextBarEl.innerHTML = `Posts from students you follow across campuses`;
+  } else {
+    feedContextBarEl.innerHTML = `Public inter-school feed across all verified campuses`;
+  }
+}
+
+// Render interactive poll HTML
+function renderPoll(post) {
+  if (!post.poll) return "";
+  const totalVotes = post.poll.options.reduce((sum, opt) => sum + opt.votes, 0);
+
+  const optionsHtml = post.poll.options
+    .map((opt, idx) => {
+      const pct = totalVotes > 0 ? Math.round((opt.votes / totalVotes) * 100) : 0;
+      const isSelected = post.poll.selectedIndex === idx;
+      return `
+        <button
+          class="poll-option ${isSelected ? "selected" : ""}"
+          data-action="vote-poll"
+          data-post-id="${post.id}"
+          data-option-index="${idx}"
+        >
+          <div class="poll-option-top">
+            <span>${opt.label}</span>
+            <span class="poll-option-pct">${pct}%</span>
+          </div>
+          <div class="poll-bar-track">
+            <div class="poll-bar-fill" style="width: ${pct}%"></div>
+          </div>
+        </button>
+      `;
+    })
+    .join("");
+
+  return `
+    <div class="poll-box">
+      ${optionsHtml}
+      <div class="poll-meta">${totalVotes} votes • Tap an option to vote</div>
+    </div>
+  `;
+}
+
+// Render compact media container (capped height, never full-screen)
+function renderMedia(post) {
+  if (!post.media) return "";
+  if (post.media.type === "video") {
+    return `
+      <div class="post-media-box">
+        <video src="${post.media.url}" controls playsinline preload="metadata"></video>
+        <span class="video-badge">Campus Clip</span>
+      </div>
+    `;
+  }
+  return `
+    <div class="post-media-box">
+      <img src="${post.media.url}" alt="${post.media.alt || "Post attachment"}" loading="lazy" />
+    </div>
+  `;
+}
+
+// Main Feed Renderer
+function renderFeed() {
+  updateContextBar();
+  const visiblePosts = getFilteredPosts();
+
+  if (visiblePosts.length === 0) {
+    feedListEl.innerHTML = `
+      <div class="placeholder-card">
+        <span class="badge-mint">Quiet right now</span>
+        <p>No posts in this feed yet. Tap the green <strong>+</strong> button to start a campus thread!</p>
+      </div>
+    `;
+    return;
+  }
+
+  feedListEl.innerHTML = visiblePosts
+    .map((post) => {
+      const isOwnPost = post.authorId === currentUser.id;
+      const badgeClass = post.badgeStyle === "lime" ? "school-pill lime" : "school-pill";
+
+      return `
+        <article class="post-card" data-post-id="${post.id}">
+          <div class="post-header">
+            <div class="post-author-meta">
+              <img src="${post.avatar}" alt="${post.authorName}" class="avatar-38" />
+              <div class="author-text">
+                <div class="author-name">${post.authorName}</div>
+                <div class="author-handle">${post.handle} • ${post.timestamp}</div>
+              </div>
+            </div>
+
+            ${
+              isOwnPost
+                ? ""
+                : `<button
+                    class="follow-pill-btn ${post.following ? "following" : ""}"
+                    data-action="toggle-follow"
+                    data-post-id="${post.id}"
+                  >
+                    ${post.following ? "Following" : "Follow"}
+                  </button>`
+            }
+          </div>
+
+          <span class="${badgeClass}">${post.university_id} • ${post.department}</span>
+
+          <div class="post-body">${formatPostBody(post.body)}</div>
+
+          ${renderMedia(post)}
+          ${renderPoll(post)}
+
+          <div class="post-actions">
+            <div class="actions-left">
+              <button
+                class="action-btn ${post.liked ? "liked" : ""}"
+                data-action="toggle-like"
+                data-post-id="${post.id}"
+                aria-label="Like post"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                </svg>
+                <span>${post.likes}</span>
+              </button>
+
+              <button
+                class="action-btn"
+                data-action="open-thread"
+                data-post-id="${post.id}"
+                aria-label="View comments"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.25c4.97 0 9-3.694 9-8.25s-4.03-8.25-9-8.25S3 7.444 3 12c0 2.104.859 4.023 2.273 5.48.432.447.74 1.04.586 1.641a4.483 4.483 0 01-.923 1.785A5.969 5.969 0 006 21c1.282 0 2.47-.402 3.445-1.087.81.22 1.668.337 2.555.337z" />
+                </svg>
+                <span>${post.comments}</span>
+              </button>
+
+              <button
+                class="action-btn"
+                data-action="share-post"
+                data-post-id="${post.id}"
+                aria-label="Share post"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                </svg>
+              </button>
+            </div>
+
+            <button
+              class="action-btn ${post.bookmarked ? "bookmarked" : ""}"
+              data-action="toggle-bookmark"
+              data-post-id="${post.id}"
+              aria-label="Bookmark post"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+// Event Delegation for Post Card Interactions
+feedListEl.addEventListener("click", (e) => {
+  const actionTarget = e.target.closest("[data-action]");
+  if (!actionTarget) return;
+
+  const action = actionTarget.dataset.action;
+  const postId = actionTarget.dataset.postId;
+  const post = posts.find((p) => p.id === postId);
+  if (!post) return;
+
+  if (action === "toggle-like") {
+    post.liked = !post.liked;
+    post.likes += post.liked ? 1 : -1;
+    renderFeed();
+  }
+
+  if (action === "toggle-follow") {
+    const nextState = !post.following;
+    posts.forEach((p) => {
+      if (p.authorId === post.authorId) p.following = nextState;
+    });
+    showToast(nextState ? `Following ${post.authorName}` : `Unfollowed ${post.authorName}`);
+    renderFeed();
+  }
+
+  if (action === "toggle-bookmark") {
+    post.bookmarked = !post.bookmarked;
+    showToast(post.bookmarked ? "Saved to your bookmarks" : "Removed from bookmarks");
+    renderFeed();
+  }
+
+  if (action === "vote-poll" && post.poll) {
+    const idx = Number(actionTarget.dataset.optionIndex);
+    if (post.poll.selectedIndex !== null && post.poll.selectedIndex !== undefined) {
+      post.poll.options[post.poll.selectedIndex].votes -= 1;
+    }
+    post.poll.selectedIndex = idx;
+    post.poll.options[idx].votes += 1;
+    renderFeed();
+  }
+
+  if (action === "share-post") {
+    showToast("Post link copied to clipboard");
+  }
+
+  if (action === "open-thread") {
+    showToast("Step 2 will open full nested Thread Replies here");
+  }
+});
+
+// Segmented Top Switcher (For You / Following / My Campus)
+segmentTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    segmentTabs.forEach((t) => {
+      t.classList.remove("active");
+      t.setAttribute("aria-selected", "false");
+    });
+    tab.classList.add("active");
+    tab.setAttribute("aria-selected", "true");
+    activeFeedTab = tab.dataset.feed;
+    renderFeed();
+  });
+});
+
+// Bottom Navigation Tab Switching
+const tabDescriptions = {
+  messages: {
+    title: "Messages",
+    badge: "Cross-School DMs",
+    desc: "All Chats, My Campus, and Requests filter pills with green/off-white chat bubbles.",
+  },
+  forum: {
+    title: "School Forum",
+    badge: "Verified Campus Only",
+    desc: "Student verification gate (Student ID, Admission Letter, Portal Slip) + Official Broadcast Hub.",
+  },
+  notifications: {
+    title: "Notifications",
+    badge: "Grouped Activity",
+    desc: "Stacked avatars for grouped likes, thread replies, and campus announcements.",
+  },
+  profile: {
+    title: "Student Profile",
+    badge: "Digital Student ID",
+    desc: "Deep forest green ID banner, verified department badge, and Threads / Replies / Saved tabs.",
+  },
+};
+
+function switchNav(targetNav) {
+  navItems.forEach((item) => {
+    item.classList.toggle("active", item.dataset.nav === targetNav);
+  });
+
+  if (targetNav === "home") {
+    homeView.hidden = false;
+    placeholderView.hidden = true;
+    fabBtn.hidden = false;
+  } else {
+    homeView.hidden = true;
+    placeholderView.hidden = false;
+    // Hide + FAB on School Forum per spec
+    fabBtn.hidden = targetNav === "forum";
+
+    const info = tabDescriptions[targetNav];
+    document.getElementById("placeholderTitle").textContent = info.title;
+    document.getElementById("placeholderBadge").textContent = info.badge;
+    document.getElementById("placeholderDesc").textContent = info.desc;
+  }
+}
+
+navItems.forEach((item) => {
+  item.addEventListener("click", () => switchNav(item.dataset.nav));
+});
+
+document.getElementById("backToHomeBtn").addEventListener("click", () => switchNav("home"));
+document.getElementById("profileShortcutBtn").addEventListener("click", () => switchNav("profile"));
+
+// Create Post Composer Modal Controls
+fabBtn.addEventListener("click", () => {
+  composerModal.hidden = false;
+  postTextarea.focus();
+});
+
+closeComposerBtn.addEventListener("click", () => {
+  composerModal.hidden = true;
+});
+
+composerModal.addEventListener("click", (e) => {
+  if (e.target === composerModal) composerModal.hidden = true;
+});
+
+postTextarea.addEventListener("input", () => {
+  const len = postTextarea.value.length;
+  charCounter.textContent = `${len} / 500`;
+  submitPostBtn.disabled = postTextarea.value.trim().length === 0;
+});
+
+submitPostBtn.addEventListener("click", () => {
+  const text = postTextarea.value.trim();
+  if (!text) return;
+
+  const newPost = {
+    id: `post_${Date.now()}`,
+    authorId: currentUser.id,
+    authorName: currentUser.name,
+    handle: currentUser.handle,
+    avatar: currentUser.avatar,
+    university_id: currentUser.university_id,
+    department: currentUser.department,
+    badgeStyle: "lime",
+    timestamp: "Just now",
+    body: text,
+    likes: 0,
+    liked: false,
+    comments: 0,
+    bookmarked: false,
+    following: true,
+    allowComments: allowCommentsToggle.checked,
+  };
+
+  posts.unshift(newPost);
+  postTextarea.value = "";
+  charCounter.textContent = "0 / 500";
+  submitPostBtn.disabled = true;
+  composerModal.hidden = true;
+
+  renderFeed();
+  showToast(`Published & auto-tagged for ${currentUser.university_id}`);
+});
+
+// Initial Render
+renderFeed();
+
+</script>
+</body>
+</html>
