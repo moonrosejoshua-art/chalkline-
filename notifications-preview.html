@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F5F0">
+<title>Chalkline · Notifications UI Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F5F0;--card:#fff;--ink:#12201A;--mute:#718078;--line:#E5EAE4;--green:#0F5F35;--lime:#A4F03A;--mint:#DDF2E2;--shadow:0 3px 14px rgba(20,60,35,.07);--red:#E5484D}
+:root[data-theme=dark]{--bg:#0B120E;--card:#141E18;--ink:#E8F1EA;--mute:#93A599;--line:#26362D;--green:#8FE05A;--lime:#A4F03A;--mint:rgba(164,240,58,.15);--shadow:0 3px 14px rgba(0,0,0,.28);--red:#FF7378}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif}
+.app{max-width:600px;min-height:100dvh;margin:auto;background:var(--bg);padding-bottom:92px}
+header{height:72px;display:flex;align-items:center;justify-content:center;position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);z-index:3}
+h1{font-size:25px;letter-spacing:-.5px;color:var(--green);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;margin:0;font-weight:800}
+.theme{position:absolute;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:var(--card);color:var(--green);box-shadow:var(--shadow);font-size:18px}
+.filters{display:flex;gap:5px;margin:2px 14px 14px;padding:5px;border-radius:99px;background:var(--card);box-shadow:var(--shadow)}
+.filters button{flex:1;border:0;border-radius:99px;background:transparent;color:var(--mute);height:41px;font:600 14px Inter}
+.filters button.active{background:var(--green);color:#fff}
+.day{font-size:13px;font-weight:700;color:var(--mute);padding:8px 20px 1px}
+.card{display:flex;gap:12px;align-items:flex-start;margin:10px 14px 0;padding:15px 15px 14px;background:var(--card);border-radius:19px;box-shadow:var(--shadow);position:relative;text-align:left}
+.card.unread:after{content:"";position:absolute;right:15px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px var(--card),0 0 0 3px #48A65B}
+.icon{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--mint);color:var(--green);font-size:19px}
+.icon.heart{color:var(--red);background:color-mix(in srgb,var(--red) 11%,var(--card))}
+.icon.announcement{background:#EAF1FF;color:#4269A8}
+.content{min-width:0;flex:1;padding-right:5px}
+.topline{display:flex;align-items:center;gap:7px;min-width:0;padding-right:8px}
+.names{font-size:14px;line-height:1.45;min-width:0;flex:1}
+.names strong{font-weight:700}
+.meta{color:var(--mute);font-size:12px;margin-top:5px}
+.stack{display:flex;align-items:center;flex:none;margin:1px 0 8px 2px;padding-left:2px}
+.avatar{width:31px;height:31px;border-radius:50%;border:2px solid var(--card);margin-left:-8px;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:700;background:#39775A;overflow:hidden}
+.avatar:first-child{margin-left:0}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar.a2{background:#A65B43}.avatar.a3{background:#6D68A8}.avatar.a4{background:#B28A36}
+.more{font-size:10px;font-weight:700;color:var(--green);background:var(--mint);border-radius:99px;padding:5px 7px;margin-left:-3px}
+.preview{border-left:3px solid var(--line);padding:8px 10px;margin-top:9px;background:color-mix(in srgb,var(--bg) 65%,var(--card));border-radius:0 10px 10px 0;color:var(--mute);font-size:12.5px;line-height:1.45}
+.preview b{display:block;color:var(--ink);font-size:12px;margin-bottom:2px}
+.chip{display:inline-flex;margin-top:7px;padding:4px 9px;border-radius:99px;background:var(--mint);color:var(--green);font-size:11px;font-weight:700}
+.follow{border:1px solid var(--green);border-radius:99px;padding:7px 12px;color:var(--green);font:700 12px Inter;background:transparent;white-space:nowrap;margin-top:9px}
+.follow.following{background:var(--mint);border-color:transparent}
+.empty{padding:60px 28px;text-align:center;color:var(--mute)}
+.empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:5px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(600px,100%);display:flex;justify-content:space-around;padding:10px 4px calc(9px + env(safe-area-inset-bottom));background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -4px 22px rgba(20,60,35,.09);z-index:4}
+nav button{border:0;background:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px;font:500 10px Inter;min-width:54px}
+nav button span:first-child{font-size:22px;line-height:24px}
+nav button.active{color:var(--green);font-weight:800}
+@media(min-width:620px){body{padding:0 12px}.app{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1>Notifications</h1><button class="theme" id="theme" aria-label="Toggle theme">☾</button></header>
+<div class="filters" role="tablist" aria-label="Notification filters">
+<button class="active" data-filter="all" role="tab" aria-selected="true">All</button>
+<button data-filter="mentions" role="tab" aria-selected="false">Mentions</button>
+<button data-filter="campus" role="tab" aria-selected="false">My Campus</button>
+</div>
+<div id="list">
+<div class="day">TODAY</div>
+<article class="card unread" data-kind="all">
+<div class="icon heart">♥</div><div class="content">
+<div class="stack" aria-label="Four people liked your post"><span class="avatar">ZB</span><span class="avatar a2">TA</span><span class="avatar a3">FA</span><span class="avatar a4">MO</span><span class="more">+96</span></div>
+<div class="names"><strong>Zainab Bello, Tunde Adeyemi, Femi Adeleke</strong> and <strong>96 others</strong> liked your post.</div>
+<div class="preview"><b>Your post</b>Three things I learned while working on my final-year project...</div>
+<div class="meta">2m ago</div>
+</div></article>
+<article class="card unread" data-kind="mentions">
+<div class="icon">▤</div><div class="content">
+<div class="stack" aria-label="People who replied"><span class="avatar a3">NK</span><span class="avatar a2">EO</span><span class="avatar">JD</span></div>
+<div class="names"><strong>Nkem Kalu, Esther Okon</strong> and <strong>2 others</strong> replied to your comment.</div>
+<div class="preview"><b>Your conversation</b>“I think this is an important point, especially for students just starting out...”</div>
+<div class="meta">18m ago</div>
+</div></article>
+<article class="card" data-kind="all">
+<div class="icon">♙</div><div class="content">
+<div class="names"><strong>David Etim</strong> started following you.</div>
+<div class="chip">Akwa Ibom State University</div><br>
+<button class="follow" type="button">Follow back</button>
+<div class="meta">1h ago</div>
+</div><span class="avatar a2">DE</span>
+</article>
+<div class="day">EARLIER</div>
+<article class="card" data-kind="campus">
+<div class="icon announcement">▱</div><div class="content">
+<div class="names"><strong>AKSU School Forum</strong> published a new announcement.</div>
+<div class="chip">My Campus · Announcement</div>
+<div class="preview"><b>Faculty Notice</b>Important information about the upcoming departmental registration exercise.</div>
+<div class="meta">Yesterday</div>
+</div></article>
+</div>
+<nav aria-label="Main navigation">
+<button><span>⌂</span>Home</button><button><span>✉</span>Messages</button><button><span>▤</span>School Forum</button><button class="active"><span>♧</span>Notifications</button><button><span>♙</span>Profile</button>
+</nav>
+</div>
+<script>
+const filterButtons=[...document.querySelectorAll('[data-filter]')];
+filterButtons.forEach(button=>button.addEventListener('click',()=>{
+  filterButtons.forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});
+  const filter=button.dataset.filter;
+  document.querySelectorAll('.card').forEach(card=>{
+    const kind=card.dataset.kind;
+    card.hidden=filter==='all'?false:filter==='mentions'?kind!=='mentions':kind!=='campus';
+  });
+}));
+document.getElementById('theme').addEventListener('click',()=>{
+  const dark=document.documentElement.dataset.theme!=='dark';
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  document.getElementById('theme').textContent=dark?'☀':'☾';
+});
+document.querySelectorAll('.follow').forEach(button=>button.addEventListener('click',()=>{
+  const following=button.classList.toggle('following');
+  button.textContent=following?'Following':'Follow back';
+}));
+</script>
+</body>
+</html>
