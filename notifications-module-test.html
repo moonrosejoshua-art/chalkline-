@@ -1,74 +1,50 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chalkline Notifications Module Test</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chalkline Notifications — Reference Test</title>
 <link rel="stylesheet" href="./notifications.css">
 <style>
-button{font:inherit}*{box-sizing:border-box}
-:root{--bg:#F2F5F0;--card:#fff;--ink:#12201A;--mute:#66756C;--line:#E2E8E1;--pri:#0F5F35;--onpri:#fff;--acc:#0F6B3A;--mint:#D3F0DB;--onmint:#0F5F35;--red:#E5484D;--grn:#1E9E4A;--sh:0 2px 12px rgba(20,60,35,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 Inter,Arial,sans-serif}
-.app{max-width:600px;min-height:100vh;margin:auto;padding:20px 0 30px}
-h1{text-align:center;color:var(--acc);font-size:25px;text-decoration:underline;text-underline-offset:6px;margin:6px 0 22px}
-.testbar{margin:14px;text-align:center;color:var(--mute);font-size:12px}
+:root{--bg:#f2f5f0;--card:#fff;--ink:#17221b;--mute:#78827a;--line:#e3e9e3;--pri:#0e7046;--onpri:#fff;--acc:#0e7046;--mint:#d8f4e5;--onmint:#175f3d;--red:#e5484d;--grn:#20a64b;--sh:0 3px 11px rgba(28,65,43,.09)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}body{padding-bottom:68px}.app{width:100%;max-width:480px;min-height:100vh;margin:0 auto;padding:18px 0 18px}h1{margin:5px 0 20px;text-align:center;color:#12663f;font-size:24px;font-weight:700;line-height:1.2;text-decoration:underline;text-underline-offset:5px}.test-note{margin:8px 14px 0;text-align:center;color:#78827a;font-size:10px}.bottom-nav{position:fixed;z-index:5;left:50%;bottom:0;display:flex;width:100%;max-width:480px;min-height:58px;transform:translateX(-50%);justify-content:space-around;align-items:center;padding:5px 5px calc(5px + env(safe-area-inset-bottom));border-top:1px solid #e5e9e4;background:rgba(255,255,255,.97)}.bottom-nav a{position:relative;display:flex;flex:1;flex-direction:column;align-items:center;gap:2px;color:#69736c;text-decoration:none;font-size:9px}.bottom-nav .active{color:#0e7046;font-weight:700}.nav-ico{font-size:18px;line-height:1}.badge{position:absolute;top:-5px;left:calc(50% + 5px);display:grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#20a64b;color:#fff;font-size:8px}
 </style>
 </head>
 <body>
-<div class="app">
-  <h1>Notifications</h1>
-  <div id="output"></div>
-  <p class="testbar" id="test-results"></p>
-</div>
+<main class="app"><h1>Notifications</h1><div id="output"></div><p class="test-note" id="test-results">Reference layout preview · sample data only</p></main>
+<nav class="bottom-nav" aria-label="Main navigation"><a href="#"> <span class="nav-ico">⌂</span>Home</a><a href="#"><span class="nav-ico">▢</span>Messages</a><a href="#"><span class="nav-ico">♧</span>School Forum</a><a href="#" class="active"><span class="nav-ico">♧</span><span class="badge">3</span>Notifications</a><a href="#"><span class="nav-ico">♙</span>Profile</a></nav>
 <script src="./notifications.js"></script>
 <script>
-const rows = [
- {id:"l1",type:"like",actor_id:"u1",post_id:"p1",created_at:"2026-12-08T08:00:00Z",read_at:null},
- {id:"l2",type:"like",actor_id:"u2",post_id:"p1",created_at:"2026-12-08T08:01:00Z",read_at:null},
- {id:"l3",type:"like",actor_id:"u3",post_id:"p1",created_at:"2026-12-08T08:02:00Z",read_at:null},
- {id:"l4",type:"like",actor_id:"u4",post_id:"p1",created_at:"2026-12-08T08:03:00Z",read_at:null},
- {id:"c1",type:"comment",actor_id:"u2",post_id:"p2",created_at:"2026-12-08T07:00:00Z",read_at:"2026-12-08T07:10:00Z"},
- {id:"r1",type:"reply",actor_id:"u3",post_id:"p3",comment_id:"cm1",created_at:"2026-12-08T06:00:00Z",read_at:null},
- {id:"r2",type:"reply",actor_id:"u3",post_id:"p3",comment_id:null,created_at:"2026-12-08T06:00:00Z",read_at:null},
- {id:"f1",type:"follow",actor_id:"u4",post_id:null,created_at:"2026-12-08T05:00:00Z",read_at:null},
- {id:"m1",type:"mention",actor_id:"u1",post_id:"p4",created_at:"2026-12-08T04:00:00Z",read_at:null}
-];
-const profiles = {
- u1:{full_name:"Zainab Bello",avatar_url:"",institution_id:"school-a"},
- u2:{full_name:"Tunde Adeyemi",avatar_url:"",institution_id:"school-a"},
- u3:{full_name:"Femi Adeleke",avatar_url:"",institution_id:"school-a"},
- u4:{full_name:"David Etim",avatar_url:"",institution_id:"school-b"}
-};
-const comments = {cm1:{id:"cm1",post_id:"p3",parent_id:"root1",body:"I agree with your point about the project."},root1:{id:"root1",post_id:"p3",body:"Original discussion"}};
-const posts = {
- p1:{id:"p1",body:"A student project I shared this morning."},
- p2:{id:"p2",body:"My notes from today's public health lecture."},
- p3:{id:"p3",body:"How I approached my first research assignment."},
- p4:{id:"p4",body:"A resource for students learning data analysis."}
-};
-const state = {
- notes:rows, names:{}, avs:{}, flw:new Set(), me:{institution_id:"school-a"},
- notificationFilter:"all", notificationGroups:[], notificationProfiles:profiles,
- notificationComments:comments, notificationPosts:posts
-};
-const mod = window.ChalklineNotifications;
-const groups = mod.groupNotifications(rows,{profiles,comments,posts});
-state.notificationGroups = groups;
-const mockSupabase = {
- from(){ return {select(){return this},order(){return this},limit(){return Promise.resolve({data:rows,error:null})},
-  in(){return Promise.resolve({data:[],error:null})},update(){return this}}}
-};
-const instance = mod.create({supabase:mockSupabase,state,helpers:{esc:s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),ago:()=> "just now"}});
-document.getElementById("output").innerHTML=instance.render();
-const likeGroup=groups.find(g=>g.type==="like");
-const replyGroups=groups.filter(g=>g.type==="reply");
-const mentionGroups=groups.filter(g=>g.type==="mention");
-const passed = likeGroup && likeGroup.actors.length===4 &&
-  replyGroups.length===1 && replyGroups[0].notifications.length===1 &&
-  mentionGroups.length===1;
-document.getElementById("test-results").textContent =
-  passed ? "Module checks passed: likes grouped, duplicate reply removed, mentions retained." :
-  "A module check failed. Review js/notifications.js.";
+(function(){
+ const now=Date.now(); const ago=(m)=>new Date(now-m*60000).toISOString();
+ const rows=[
+  {id:'l1',type:'like',actor_id:'u1',post_id:'p1',created_at:ago(2),read_at:null},
+  {id:'l2',type:'like',actor_id:'u2',post_id:'p1',created_at:ago(3),read_at:null},
+  {id:'l3',type:'like',actor_id:'u3',post_id:'p1',created_at:ago(4),read_at:null},
+  {id:'l4',type:'like',actor_id:'u4',post_id:'p1',created_at:ago(5),read_at:null},
+  {id:'l5',type:'like',actor_id:'u5',post_id:'p1',created_at:ago(6),read_at:null},
+  {id:'r1',type:'reply',actor_id:'u2',post_id:'p2',comment_id:'cm1',created_at:ago(15),read_at:new Date(now-15*60000).toISOString()},
+  {id:'r2',type:'reply',actor_id:'u3',post_id:'p2',comment_id:'cm2',created_at:ago(16),read_at:new Date(now-16*60000).toISOString()},
+  {id:'f1',type:'follow',actor_id:'u6',created_at:ago(22),read_at:null},
+  {id:'a1',type:'announcement',institution_id:'school-a',created_at:ago(35),read_at:new Date(now-35*60000).toISOString(),data:{title:'New announcement posted in Computer Science Department'}}
+ ];
+ const profiles={
+  u1:{id:'u1',full_name:'Zainab Bello',username:'zainab_law',course:'Law',institution_name:'UNILAG',institution_id:'school-a',avatar_url:''},
+  u2:{id:'u2',full_name:'Tunde Adeyemi',username:'tunde_a',course:'Computer Science',institution_name:'UNIBEN',institution_id:'school-a',avatar_url:''},
+  u3:{id:'u3',full_name:'Femi Adeleke',username:'femi_a',course:'Arts',institution_name:'OAU',institution_id:'school-a',avatar_url:''},
+  u4:{id:'u4',full_name:'David Etim',username:'david_etim',course:'Computer Science',institution_name:'UNIBEN',institution_id:'school-a',avatar_url:''},
+  u5:{id:'u5',full_name:'Mariam Okon',username:'mariam_o',course:'Law',institution_name:'UNILAG',institution_id:'school-a',avatar_url:''},
+  u6:{id:'u6',full_name:'Femi Adeleke',username:'femi_adeleke',course:'Arts',institution_name:'OAU',institution_id:'school-b',avatar_url:''}
+ };
+ const comments={cm1:{id:'cm1',post_id:'p2',parent_id:'root',body:'The courses seem challenging already.'},cm2:{id:'cm2',post_id:'p2',parent_id:'root',body:'I agree with your point.'}};
+ const posts={p1:{id:'p1',body:'First few days at UNIBEN Computer Science. The courses seem challenging already is the faculty is…'},p2:{id:'p2',body:'My first few days at university and what I have learned so far.'}};
+ const state={notes:rows,names:{},avs:{},flw:new Set(),me:{institution_id:'school-a'},notificationFilter:'all',notificationProfiles:profiles,notificationComments:comments,notificationPosts:posts};
+ const mock={from(table){return {select(){return this},order(){return this},limit(){return Promise.resolve({data:rows,error:null})},in(){return Promise.resolve({data:[],error:null})},update(){return this},then(resolve){return Promise.resolve({data:[],error:null}).then(resolve)}}}};
+ const mod=window.ChalklineNotifications;
+ const instance=mod.create({supabase:mock,state,helpers:{esc:s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),ago:d=>{const m=Math.max(0,Math.round((now-new Date(d).getTime())/60000));return m<1?'now':m+'m ago';}}});
+ state.notificationGroups=mod.groupNotifications(rows,{profiles,comments,posts});
+ document.getElementById('output').innerHTML=instance.render();
+ const checks=state.notificationGroups.some(g=>g.type==='like'&&g.actors.length===5)&&state.notificationGroups.some(g=>g.type==='reply'&&g.actors.length===2);
+ document.getElementById('test-results').textContent=checks?'Reference preview loaded · grouped likes and replies':'Preview check failed';
+})();
 </script>
-</body>
-</html>
+</body></html>

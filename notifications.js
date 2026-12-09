@@ -100,6 +100,9 @@
             id: row.actor_id,
             full_name: profile.full_name || "Someone",
             avatar_url: profile.avatar_url || null,
+            username: profile.username || null,
+            course: profile.course || null,
+            institution_name: profile.institution_name || (S.institutionNames && S.institutionNames[profile.institution_id]) || null,
             institution_id: profile.institution_id || null
           });
         });
@@ -157,16 +160,16 @@
     }
 
     function iconFor(type) {
-      const icon = {
-        like: "♥",
-        comment: "▤",
-        reply: "↩",
-        follow: "＋",
-        announcement: "🎓",
-        platform: "◈",
-        mention: "@"
-      }[type] || "•";
-      return `<span class="n-icon n-icon-${esc(type)}" aria-hidden="true">${icon}</span>`;
+      const icons = {
+        like: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.5-4.6-9.2-9C1.3 7.4 3.5 4.5 7 4.5c2.1 0 3.8 1.2 5 3 1.2-1.8 2.9-3 5-3 3.5 0 5.7 2.9 4.2 6.7-1.7 4.4-9.2 9-9.2 9Z" fill="currentColor"/></svg>',
+        comment: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.7 8.7 0 0 1-3.6-.8L4 20l1.3-3.5A7.1 7.1 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 2.9 8 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+        reply: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.7 8.7 0 0 1-3.6-.8L4 20l1.3-3.5A7.1 7.1 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 2.9 8 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+        follow: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19c.5-3.1 2.4-4.8 5.5-4.8 2 0 3.5.7 4.5 2M18 8v7m-3.5-3.5h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+        announcement: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-5 9.5 5-9.5 5-9.5-5Z M6 11v5.2c3.7 2.8 8.3 2.8 12 0V11M21.5 9v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+        platform: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+        mention: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12a4.5 4.5 0 1 1-1.2-3.1v4.2c0 2.1 3.7 2.2 4.4-.5C21.2 6.4 16.7 3 11.8 3a9 9 0 1 0 6.6 15.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+      };
+      return `<span class="n-icon n-icon-${safe(type)}" aria-hidden="true">${icons[type] || "•"}</span>`;
     }
 
     async function hydrate(rows) {
@@ -181,7 +184,7 @@
       if (actorIds.length) {
         tasks.push(
           sb.from("profiles")
-            .select("id,full_name,avatar_url,institution_id")
+            .select("id,full_name,avatar_url,institution_id,username,course")
             .in("id", actorIds)
             .then((result) => ({ kind: "profiles", result }))
         );
@@ -313,48 +316,63 @@
       return "New activity";
     }
 
-    function renderGroup(group) {
-      const people = group.actors.slice(0, 3);
-      const stack = people.length
-        ? `<span class="n-avatar-stack">${people.map(avatarHTML).join("")}${group.actors.length > 3
-            ? `<span class="n-avatar n-avatar-more">+${group.actors.length - 3}</span>` : ""}</span>`
-        : iconFor(group.type);
+    function identityPill(actor) {
+      if (!actor) return "";
+      const bits = [];
+      if (actor.username) bits.push("@" + actor.username.replace(/^@/, ""));
+      if (actor.institution_name) bits.push(actor.institution_name);
+      if (actor.course) bits.push(actor.course);
+      return bits.length ? `<span class="n-identity">${esc(bits.join(" · "))}</span>` : "";
+    }
 
+    function renderGroup(group) {
+      const people = group.actors.slice(0, 4);
+      const stack = people.length
+        ? `<span class="n-avatar-stack">${people.map(avatarHTML).join("")}${group.actors.length > 4
+            ? `<span class="n-avatar n-avatar-more">+${group.actors.length - 4}</span>` : ""}</span>`
+        : "";
+
+      const icon = iconFor(group.type);
       const text = group.type === "announcement"
-        ? esc((group.data && group.data.title) || "Your school has shared an announcement.")
+        ? esc((group.data && group.data.title) || "New announcement posted in your school forum")
         : group.type === "platform"
-          ? esc((group.data && group.data.title) || "There is a new Chalkline update.")
+          ? esc((group.data && group.data.title) || "New Chalkline update")
           : esc(groupCopy(group));
 
       const preview = previewText(group);
       const previewHTML = preview
-        ? `<span class="n-preview">${esc(preview.length > 120 ? preview.slice(0, 117) + "…" : preview)}</span>`
+        ? `<span class="n-preview">${esc(preview.length > 150 ? preview.slice(0, 147) + "…" : preview)}</span>`
         : "";
-
-      const latestActor = group.actors[group.actors.length - 1];
-      const followButton = group.type === "follow" && latestActor &&
-        !(S.flw && S.flw.has(latestActor.id))
-        ? `<button class="n-follow" data-a="follow" data-id="${esc(latestActor.id)}">Follow back</button>`
+      const leadActor = group.actors[0];
+      const identity = identityPill(leadActor);
+      const followActor = group.actors[group.actors.length - 1];
+      const followButton = group.type === "follow" && followActor &&
+        !(S.flw && S.flw.has(followActor.id))
+        ? `<button type="button" class="n-follow" data-a="follow" data-id="${esc(followActor.id)}">Follow back</button>`
         : "";
-
       const unreadClass = group.unread ? " is-unread" : "";
       const myInstitution = S.me && (S.me.verified_institution_id || S.me.institution_id);
       const isCampusActivity = !!myInstitution && (
         group.institution_id === myInstitution ||
         group.actors.some((actor) => actor.institution_id === myInstitution)
       );
-      const institution = isCampusActivity ? `<span class="n-campus-tag">My Campus</span>` : "";
+      const campusTag = isCampusActivity ? `<span class="n-campus-tag">My Campus</span>` : "";
+      const time = `<span class="n-time">${ago(group.latest)}${group.unread ? "" : ""}</span>`;
+      const isFollow = group.type === "follow";
+      const isAnnouncement = group.type === "announcement";
+      const isPlatform = group.type === "platform";
+      const compact = isFollow || isAnnouncement || isPlatform ? " is-compact" : "";
+      const detailName = isFollow && leadActor ? `<span class="n-follow-name">${esc(leadActor.full_name || "A student")}<small>${esc([leadActor.institution_name, leadActor.course].filter(Boolean).join(" · ") || "started following you")}</small></span>` : "";
+      const mainContent = isFollow
+        ? `${icon}<span class="n-follow-copy">${detailName}</span>`
+        : `<span class="n-card-icon">${icon}</span><span class="n-content">${stack}${identity}${campusTag}<span class="n-copy-text">${text}</span>${previewHTML}${time}</span>`;
 
-      return `<article class="n-card${unreadClass}">
-        <button class="n-card-main" data-a="notif-open" data-id="${esc(group.key)}" aria-label="${text}">
-          ${stack}
-          <span class="n-copy"><span class="n-copy-text">${text}</span>${institution}
-            <span class="n-time">${ago(group.latest)}${group.unread ? " · New" : ""}</span>
-            ${previewHTML}
-          </span>
-          ${group.unread ? '<span class="n-unread-dot" aria-hidden="true"></span>' : ""}
-        </button>
+      return `<article class="n-card${unreadClass}${compact}">
+        <div class="n-card-main" role="button" tabindex="0" data-a="notif-open" data-id="${esc(group.key)}" aria-label="${text}">
+          ${mainContent}
+        </div>
         ${followButton}
+        ${group.unread ? '<span class="n-unread-dot" aria-hidden="true"></span>' : ""}
       </article>`;
     }
 
