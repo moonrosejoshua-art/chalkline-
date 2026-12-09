@@ -289,7 +289,7 @@
       let people = shown.length <= 1 ? (shown[0] || "Someone") :
         shown.length === 2 ? shown[0] + " and " + shown[1] :
         shown.slice(0, -1).join(", ") + " and " + shown[shown.length - 1];
-      if (others) people += " and " + others + " others";
+      if (others) people += " and " + others + (others === 1 ? " other" : " others");
       return people;
     }
 
