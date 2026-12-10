@@ -36,3 +36,8 @@
 .n-empty{padding:28px 16px;color:#78827a;text-align:center;font-size:13px}
 @media(min-width:520px){.notifications-module{max-width:480px;margin:0 auto}.n-list{margin-left:14px;margin-right:14px}.n-row{padding:14px}.n-copy{font-size:14px}.n-preview{font-size:12px}}
 @media(max-width:360px){.n-filterbar{margin-left:10px;margin-right:10px}.n-list{margin-left:10px;margin-right:10px}.n-row{gap:8px;padding:11px 9px}.n-leading{flex-basis:34px;width:34px}.n-avatar,.n-primary-avatar{width:33px;height:33px;flex-basis:33px}.n-action-icon{width:32px;height:32px;flex-basis:32px}.n-copy{font-size:12px}}
+/* Integration: pinned filter bar hides on downward scroll and returns on any upward scroll. */
+.n-filterbar{position:sticky;top:0;z-index:3;transition:transform .18s ease,opacity .18s ease}
+.n-filterbar.is-hidden{transform:translateY(-120%);opacity:0;pointer-events:none}
+.n-row[data-a="notif-row"]{cursor:pointer}
+.n-row[data-a="notif-row"]:focus-visible{outline:2px solid #168447;outline-offset:-2px}
