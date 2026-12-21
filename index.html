@@ -287,6 +287,7 @@ const POP=['UNILAG','UI','UNIUYO','UNN','OAU','ABU'];
 const TT={forum:'School Forum',edu:'Updates',alerts:'Notifications',prof:'Student Profile'};
 const tagify=s=>s.replace(/(^|\s)(#\w+)/g,'$1<span class="tg">$2</span>');
 const S={scr:'boot',mode:'signup',step:1,reg:{},err:'',tab:'home',sub:'foryou',fsub:'ann',edu:'All',me:null,inst:null,flw:new Set(),posts:[],myposts:[],open:{},cm:{},notes:[],names:{},forum:[],upd:[],cfg:null,meths:[],vm:null,otp:0,toast:'',sheet:0,drawer:0,kind:'text',stats:null,busy:0,single:null,pview:null,an:0,pop:0,avs:{},rt:{},pm:0,pe:0,pd:0,ep:0,ap:0,dm:0,adm:0,ld:0,ferr:'',svw:null,files:{},furl:{},rx:{},fx:0,cmfx:0,rec:/type=recovery/.test(location.hash)?1:0};
+let notifModule=null;
 const ALLP=()=>[].concat(S.posts,S.myposts,S.single?[S.single]:[],S.pview?S.pview.posts:[],S.svw?S.svw.posts:[]);
 const P=id=>ALLP().find(p=>p.id===id);
 const typing=()=>{const a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)};
