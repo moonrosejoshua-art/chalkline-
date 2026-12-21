@@ -244,10 +244,116 @@ video.pm{background:#000}
 .tb:hover,.tb:focus-within{background:var(--hov)}
 .ctool .cnt{margin-left:auto;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+#cl-splash{
+position:fixed;
+inset:0;
+z-index:99999;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+background:radial-gradient(ellipse at 50% 42%,rgba(34,197,94,.13),transparent 43%),#071b16;
+color:#f4f8f5;
+font-family:system-ui,sans-serif;
+text-align:center;
+}
+
+.splash-mark{
+width:68px;
+height:68px;
+border:1.5px solid rgba(74,222,128,.6);
+border-radius:22px;
+display:grid;
+place-items:center;
+color:#4ade80;
+font-size:31px;
+font-weight:800;
+animation:splashBreathe 2.2s ease-in-out infinite;
+}
+
+.splash-name{
+margin-top:17px;
+font-size:29px;
+font-weight:750;
+}
+
+.splash-name span{color:#4ade80}
+
+.splash-message{
+margin-top:9px;
+color:#a9bcb1;
+font-size:14px;
+}
+
+.splash-dots{
+display:flex;
+gap:7px;
+margin-top:30px;
+}
+
+.splash-dots i{
+width:7px;
+height:7px;
+border-radius:50%;
+background:#4ade80;
+animation:splashBounce 1s ease-in-out infinite;
+}
+
+.splash-dots i:nth-child(2){animation-delay:.15s}
+.splash-dots i:nth-child(3){animation-delay:.3s}
+
+.splash-progress{
+width:142px;
+height:3px;
+margin-top:17px;
+overflow:hidden;
+border-radius:10px;
+background:rgba(255,255,255,.12);
+}
+
+.splash-progress:after{
+content:"";
+display:block;
+width:42%;
+height:100%;
+background:#4ade80;
+animation:splashTravel 1.7s ease-in-out infinite;
+}
+
+.splash-hint{
+position:absolute;
+bottom:24px;
+color:#6f887a;
+font-size:11px;
+letter-spacing:.2px;
+}
+
+@keyframes splashBounce{
+0%,60%,100%{transform:translateY(0);opacity:.55}
+30%{transform:translateY(-7px);opacity:1}
+}
+
+@keyframes splashTravel{
+0%{transform:translateX(-110%)}
+100%{transform:translateX(250%)}
+}
+
+@keyframes splashBreathe{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.045)}
+ }
 </style>
 </head>
 <body>
-<div class="app" id="app"></div>
+<div id="cl-splash">
+  <div class="splash-mark">C.</div>
+  <div class="splash-name">chalk<span>line</span></div>
+  <div class="splash-message">Getting your campus ready…</div>
+  <div class="splash-dots"><i></i><i></i><i></i></div>
+  <div class="splash-progress"></div>
+  <div class="splash-hint">YOUR CAMPUS. YOUR COMMUNITY.</div>
+</div>
+ <div class="app" id="app"></div>
 <div id="ibar"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="notifications.js"></script>
@@ -331,11 +437,18 @@ async function signUp(inst){
 async function login(){const r=S.reg;const {error}=await sb.auth.signInWithPassword({email:(r.email||'').trim(),password:r.pw||''});if(error){S.err=fe(error.message);render()}}
 
 /* ---------- data loaders ---------- */
-async function boot(){
+function hideSplash(){
+ const s=$('cl-splash');
+ if(!s)return;
+ s.style.transition='opacity .35s ease';
+ s.style.opacity='0';
+ setTimeout(()=>s.remove(),380);
+}
+ async function boot(){
  if(!sessionStorage.getItem('cl-v')){try{sessionStorage.setItem('cl-v','1')}catch(e){}logEv('open')}
- const t=setTimeout(()=>{if(S.scr==='boot')fatal()},8000);
+ const t=setTimeout(()=>{if(S.scr==='boot'){fatal();hideSplash()}},8000);
  try{if(S.rec){S.scr='auth';S.mode='reset';render()}else{const {data}=await sb.auth.getSession();if(data.session)await enter();else{S.scr='auth';if(/error_code=otp_expired|error=access_denied/.test(location.hash)){S.mode='login';S.err='That link has expired. Use Forgot password to get a new one.';history.replaceState(null,'',location.pathname)}render()}}}catch(e){fatal()}
- clearTimeout(t)}
+ clearTimeout(t);hideSplash()}
 let entering=0;
 async function enter(){if(entering)return;entering=1;try{await enter0()}finally{entering=0}}
 async function enter0(){
