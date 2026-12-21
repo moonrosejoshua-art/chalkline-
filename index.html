@@ -683,7 +683,7 @@ document.addEventListener('click',async e=>{
  case 'sendreset':{const em=(r.email||'').trim();if(!/^\S+@\S+\.\S+$/.test(em)){S.err='Enter a valid email address.';render();break}const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});if(error){S.err=fe(error.message);render();break}S.mode='resetsent';render();break}
  case 'doreset':{if((r.pw||'').length<8){S.err='Use a password with at least 8 characters.';render();break}if(r.pw!==r.pw2){S.err='The two passwords do not match.';render();break}const {error}=await sb.auth.updateUser({password:r.pw});if(error){S.err=fe(error.message);render();break}S.rec=0;r.pw='';r.pw2='';history.replaceState(null,'',location.pathname);S.mode='login';await enter();toast('Password updated');break}
  case 'fsend':{const b=(r.fpost||'').trim();if(!b)break;const {error}=await sb.from('forum_posts').insert({institution_id:S.me.verified_institution_id,author_id:S.me.id,kind:'discussion',body:b});if(error){toast(error.message);break}r.fpost='';await loadForum();toast('Posted to forum');break}
- case 'readall':await sb.rpc('mark_notifications_read');await loadNotes();break;
+ case 'readall':if(notifModule)await notifModule.markAllRead();break;
  case 'vm':clearFile('f1');clearFile('f2');S.vm=id;S.otp=0;S.an=1;render();break;
  case 'vback':clearFile('f1');clearFile('f2');S.vm=null;render();break;
  case 'vsub':await submitV();break;
