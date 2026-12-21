@@ -616,7 +616,12 @@ async function autoRefresh(){
  }
   }
   const m=document.querySelector('main');
-  if(S.tab==='home'&&!S.single&&!S.pview&&!S.svw&&!S.sheet&&!S.ep&&!S.ap&&!S.dm&&!S.drawer&&m&&m.scrollTop<40&&!typing()&&!Object.values(S.open).some(Boolean))await loadFeed(true)
+ if(S.single||S.pview||S.svw||S.sheet||S.ep||S.ap||S.dm||S.drawer||typing())return;
+if(S.tab==='home'&&m&&m.scrollTop<40&&!Object.values(S.open).some(Boolean))await loadFeed(true);
+else if(S.tab==='forum')await loadForum();
+else if(S.tab==='edu')await loadEdu();
+else if(S.tab==='alerts')await loadNotes();
+else if(S.tab==='prof')await loadProf();
  }catch(e){}
 }
 setInterval(autoRefresh,60000);
