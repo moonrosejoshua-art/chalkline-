@@ -250,6 +250,7 @@ video.pm{background:#000}
 <div class="app" id="app"></div>
 <div id="ibar"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="notifications.js"></script>
 <script>
 const sb=supabase.createClient('https://bxqmhmxghidhjdlflawh.supabase.co','sb_publishable_H8hyeYu-roDKCncDncqp1A_EleGjVx6',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:(n,t,fn)=>fn()}});
 const $=id=>document.getElementById(id);
