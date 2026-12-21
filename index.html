@@ -103,21 +103,131 @@ textarea{resize:none;border:0;padding:8px 0;font-size:18px;box-shadow:none!impor
 .toast{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:99px;font-weight:600;font-size:14px;z-index:30;max-width:90%;animation:fin .25s var(--ease);box-shadow:0 6px 20px rgba(0,0,0,.25)}
 @keyframes fin{from{opacity:0;transform:translate(-50%,10px)}}
 /* profile card */
-.pcard{margin:2px 14px 14px;padding:22px 18px 18px;border-radius:26px;background:linear-gradient(165deg,#13703E,#0B4A29);color:#fff;text-align:center;box-shadow:var(--sh)}
-.pcard .av.lg{width:98px;height:98px;font-size:34px;margin:0 auto;border:3px solid var(--lime);box-shadow:0 0 0 4px rgba(255,255,255,.12)}
-.pcard .pn{display:flex;justify-content:center;align-items:center;gap:6px;font-size:23px;font-weight:700;margin-top:12px;letter-spacing:-.3px}
-.pcard .hd{color:rgba(255,255,255,.72);font-size:14px;margin-top:2px}
-.pcard .pchip{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 14px;border-radius:99px;background:var(--lime);color:var(--onlime);font-weight:700;font-size:13.5px;max-width:100%}
-.pcard .pchip .ver{color:var(--onlime);width:16px;height:16px}
-.pcard .pbio{margin-top:12px;font-size:15px;line-height:1.45;color:rgba(255,255,255,.92);white-space:pre-wrap}
-.pcard .sub{color:rgba(255,255,255,.72)}
-.pcard .pst{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.35);color:rgba(255,255,255,.9)}
-.stats{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px;color:rgba(255,255,255,.8)}
-.stats span{display:flex;flex-direction:column;align-items:center;font-size:12.5px}
-.stats b{color:#fff;font-size:19px;margin:0}
-.pcard .follow{background:var(--lime);border-color:var(--lime);color:var(--onlime);font-weight:700;padding:8px 14px;font-size:13.5px;margin:0}
-.pcard .follow.on{background:none;border:1.5px solid rgba(255,255,255,.75);color:#fff}
-.pcard .follow:hover{opacity:.9}
+.pcard{
+margin:2px 14px 14px;
+padding:18px 16px 16px;
+border-radius:26px;
+background:linear-gradient(145deg,#105D38,#08452A);
+color:#fff;
+text-align:center;
+box-shadow:var(--sh);
+}
+
+.pcard .av.lg{
+width:76px;
+height:76px;
+font-size:28px;
+margin:0 auto;
+border:3px solid var(--lime);
+box-shadow:0 0 0 4px rgba(255,255,255,.12);
+}
+
+.pcard .pn{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:6px;
+font-size:21px;
+font-weight:700;
+margin-top:10px;
+letter-spacing:-.3px;
+}
+
+.pcard .hd{
+color:rgba(255,255,255,.78);
+font-size:14px;
+margin-top:3px;
+}
+
+.pcard .pchip{
+display:inline-flex;
+align-items:center;
+gap:6px;
+margin-top:10px;
+padding:6px 13px;
+border-radius:99px;
+background:var(--lime);
+color:var(--onlime);
+font-weight:700;
+font-size:13px;
+max-width:100%;
+}
+
+.pcard .pchip .ver{
+color:var(--onlime);
+width:16px;
+height:16px;
+}
+
+.pcard .pbio{
+margin-top:10px;
+font-size:14px;
+line-height:1.4;
+color:rgba(255,255,255,.92);
+white-space:pre-wrap;
+}
+
+.pcard .sub{
+color:rgba(255,255,255,.72);
+}
+
+.pcard .pst{
+display:inline-block;
+margin-top:8px;
+font-size:12px;
+font-weight:600;
+padding:4px 11px;
+border-radius:99px;
+border:1px solid rgba(255,255,255,.35);
+color:rgba(255,255,255,.9);
+}
+
+.stats{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:5px;
+margin-top:15px;
+color:rgba(255,255,255,.8);
+}
+
+.stats span{
+display:flex;
+flex-direction:column;
+align-items:center;
+flex:1;
+min-width:0;
+font-size:12px;
+white-space:nowrap;
+}
+
+.stats b{
+color:#fff;
+font-size:19px;
+margin:0;
+}
+
+.pcard .follow{
+background:var(--lime);
+border-color:var(--lime);
+color:var(--onlime);
+font-weight:700;
+padding:8px 12px;
+font-size:13px;
+margin:0;
+white-space:nowrap;
+flex-shrink:0;
+}
+
+.pcard .follow.on{
+background:none;
+border:1.5px solid rgba(255,255,255,.75);
+color:#fff;
+}
+
+.pcard .follow:hover{
+opacity:.9;
+ }
 .sec{padding:8px 20px 12px;font-size:18px;font-weight:700}
 .chip{display:inline-block;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--mint);color:var(--onmint)}
 /* cards */
@@ -158,9 +268,7 @@ nav .k-edu.on svg{fill:color-mix(in srgb,currentColor 20%,transparent)}
 .fl{display:block;margin-top:12px}.fl>span{display:block;margin-bottom:8px}
 .dr{background:var(--ov)}.dr>div{width:84%;max-width:320px;height:100%;background:var(--card);border-radius:0 26px 26px 0;padding:24px 20px}
 .dr.anim>div{animation:slide .3s var(--ease)}@keyframes slide{from{transform:translateX(-100%)}}
-.dr .av.lg{border-color:var(--lime)}
-.dl{display:flex;align-items:center;gap:16px;width:100%;padding:14px 0;font-size:17px;font-weight:600;text-align:left}.dl svg{width:26px;height:26px}
-.sw{width:46px;height:27px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.dr .av.lg{border-color:var(--lime)}.sw{width:46px;height:27px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .2s}
 .sw i{position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s var(--ease)}
 .sw.on{background:var(--pri)}.sw.on i{transform:translateX(19px)}
 /* auth */
@@ -551,10 +659,26 @@ const nIc=t=>t==='like'?ic('heart','heart'):t==='follow'?ic('user','usr'):(t==='
 function alertV(){return notifModule?notifModule.render():'<div class="empty">Loading notifications…</div>'}
 function statsV(s,x){return `<div class="stats"><span><b>${s.following||0}</b>Following</span><span><b>${s.followers||0}</b>Followers</span><span><b>${s.posts||0}</b>Posts</span>${x||''}</div>`}
 function detV(m){const a=[m.course,m.department].filter(Boolean).join(' · '),g=m.expected_graduation_year?'Class of '+m.expected_graduation_year:'';const t=[a,g].filter(Boolean).join(' · ');return t?`<div class="sub">${esc(t)}</div>`:''}
-function pcard(p,inst,s,btn,mine){
- const ok=p.verification_status==='verified',sh=inst?(inst.short_name||inst.name):'',chip=[sh,p.course].filter(Boolean).join(' \u2022 ')||VL[p.verification_status][0],more=[p.department,p.expected_graduation_year?'Class of '+p.expected_graduation_year:''].filter(Boolean).join(' \u00b7 ');
- return `<div class="pcard">${av(p.full_name,'lg',p.id)}<div class="pn">${esc(p.full_name)}</div><div class="hd">${esc(inst?inst.name:'')}</div><div class="pchip">${ok?ic('check','ver'):''}${esc(chip)}</div>${(p.bio||mine)?`<div class="pbio">${esc(p.bio||'Add a short bio so other students know what you are learning.')}</div>`:''}${more?`<div class="sub" style="margin-top:6px">${esc(more)}</div>`:''}${mine?`<div class="pst">${VL[p.verification_status][0]}</div><div class="sub" style="margin-top:8px;font-size:12.5px">Your ID and matric number never appear on your profile.</div>`:''}${statsV(s,btn)}</div>`}
 function profV(){const m=S.me,s=S.stats||{};return pcard(m,S.inst,s,'<button class="follow on" data-a="edit">Edit profile</button>',1)+'<div class="tabs"><button class="on">Posts</button><button data-a="saved">Saved</button></div>'+(S.myposts.map(postV).join('')||'<div class="empty"><b>No posts yet</b>Tap the + button to share what you are learning.</div>')}
+ function pcard(p,inst,s,btn,mine){
+const ok=p.verification_status==='verified',
+sh=inst?(inst.short_name||inst.name):'',
+chip=[sh,p.course].filter(Boolean).join(' • ')||VL[p.verification_status][0],
+more=[p.department,p.expected_graduation_year?'Class of '+p.expected_graduation_year:''].filter(Boolean).join(' · ');
+
+return `<div class="pcard">
+${av(p.full_name,'lg',p.id)}
+
+ <div class="pn">${esc(p.full_name)}</div>
+ ${p.username?`<div class="hd">@${esc(String(p.username).replace(/^@/,''))}</div>`:''}
+ ${inst?`<div class="hd">${esc(inst.name)}</div>`:''}
+ <div class="pchip">${ok?ic('check','ver'):''}${esc(chip)}</div>
+ ${(p.bio||mine)?`<div class="pbio">${esc(p.bio||'Add a short bio so other students know what you are learning.')}</div>`:''}
+ ${more?`<div class="sub" style="margin-top:6px">${esc(more)}</div>`:''}
+ ${mine?`<div class="pst">${VL[p.verification_status][0]}</div>`:''}
+ ${statsV(s,btn)}
+ </div>`
+  }
 function sheetV(){const K=['text','explanation','project_update','resource','experience','link'],f=S.files.pimg,u=S.furl.pimg,isV=!!f&&/^video\//.test(f.type),len=(S.reg.ptext||'').length;
  return `<div class="sheet${S.sheet===2?' anim':''}" data-a="close"><div class="cs"><div class="shead"><button class="sub" data-a="close">Cancel</button><button class="btn" data-a="publish">Post</button></div><div class="cbody"><div class="cmp">${av(S.me.full_name,'',S.me.id)}<div class="cin"><div class="kinds">${K.map(k=>`<button class="${S.kind===k?'on':''}" data-a="kind" data-id="${k}">${KL[k]}</button>`).join('')}</div><textarea rows="5" maxlength="2000" data-k="ptext" placeholder="What did you learn or build today? Add #tags to help others find it." aria-label="Post text">${esc(S.reg.ptext||'')}</textarea>${S.kind==='link'?`<input class="lkin" data-k="plink" inputmode="url" placeholder="https://" aria-label="Link" value="${esc(S.reg.plink||'')}">`:''}${f&&u?`<div class="mprev">${isV?`<video src="${u}" muted playsinline preload="metadata"></video>`:`<img src="${u}" alt="">`}<button class="mx" data-a="rmf" data-id="pimg" aria-label="Remove media">${ic('x')}</button></div>`:''}<div class="err" id="perr"></div></div></div></div><div class="ctool"><label class="tb">${ic('image')}<span>Photo or video</span><input id="pimg" class="vh" type="file" accept="image/*,video/*"></label><span class="sub cnt" id="pcnt">${len}/2000</span></div></div></div>`}
 function drawerV(){const m=S.me;return `<div class="sheet dr${S.drawer===2?' anim':''}" data-a="dclose"><div>${av(m.full_name,'lg',m.id)}<div style="display:flex;align-items:center;gap:4px;margin-top:10px;font-size:17px;font-weight:600">${esc(m.full_name)}${m.verification_status==='verified'?ic('check','ver'):''}</div><div class="sub">${esc(S.inst&&S.inst.name||'')}</div><div style="height:1px;background:var(--line);margin:18px 0 6px"></div><button class="dl" data-a="dtab">${ic('user')}Profile</button><button class="dl" data-a="edit">${ic('pen')}Edit profile</button><button class="dl" data-a="saved">${ic('mark')}Saved posts</button><button class="dl" data-a="theme">${ic(isDark()?'sun':'moon')}<span style="flex:1">${isDark()?'Light mode':'Dark mode'}</span><span class="sw${isDark()?' on':''}"><i></i></span></button><button class="dl" data-a="out">${ic('out')}Log out</button><div style="height:1px;background:var(--line);margin:6px 0"></div><button class="dl" data-a="delacct" style="color:var(--red);font-size:16px">${ic('trash')}Delete account</button></div></div>`}
