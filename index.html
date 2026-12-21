@@ -342,6 +342,34 @@ async function enter0(){
  const u=(await sb.auth.getUser()).data.user;if(!u){S.scr='auth';return render()}
  let me=null;{const r0=await sb.rpc('my_profile').maybeSingle();me=r0.data;if(!me&&r0.error)me=(await sb.from('profiles').select('*').eq('id',u.id).single()).data}
  if(!me){await sb.auth.signOut();S.scr='auth';S.mode='login';return render()}S.me=me;
+ notifModule=window.ChalklineNotifications.create({
+  supabase:sb,
+  state:S,
+  callbacks:{
+    onChange:()=>{
+      if(S.scr==='app'&&S.tab==='alerts'&&!typing())render()
+    },
+    onOpenPost:(pid,withComments)=>openPost(pid,withComments),
+    onOpenProfile:uid=>openProfile(uid),
+    onAnnouncement:async()=>{
+      S.tab='forum';
+      S.fsub='ann';
+      S.single=null;
+      S.pview=null;
+      render();
+      await loadForum();
+    },
+    onPlatformUpdate:async()=>{
+      S.tab='edu';
+      S.single=null;
+      S.pview=null;
+      render();
+      await loadEdu();
+    },
+    onError:e=>toast(fe(e.message||'Could not update notifications'))
+  },
+  helpers:{ago}
+});
  const [i,f,n]=await Promise.all([(me.institution_id?sb.from('institutions').select('name,short_name').eq('id',me.institution_id).single():Promise.resolve({data:null})),sb.from('follows').select('followee_id').eq('follower_id',u.id),sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(40)]);
  S.inst=i.data;S.flw=new Set((f.data||[]).map(x=>x.followee_id));S.notes=n.data||[];S.scr='app';S.avs[me.id]=me.avatar_url||null;try{S.adm=!!(await sb.rpc('is_admin')).data}catch(e){S.adm=0}await nameActors();await loadFeed();const dl=location.hash.match(/^#post=([0-9a-f-]{36})/i);if(dl){history.replaceState(null,'',location.pathname);await openPost(dl[1],false)}
 }
