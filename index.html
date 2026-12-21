@@ -621,6 +621,18 @@ async function autoRefresh(){
 }
 setInterval(autoRefresh,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoRefresh()});
+ let lastNotifScroll=0;
+document.addEventListener('scroll',e=>{
+ const m=e.target;
+ if(!m||m.tagName!=='MAIN'||S.tab!=='alerts')return;
+ const bar=document.querySelector('.n-filterbar');
+ if(!bar)return;
+ const current=m.scrollTop;
+ if(current<5){bar.classList.remove('is-hidden');}
+ else if(current>lastNotifScroll+2){bar.classList.add('is-hidden');}
+ else if(current<lastNotifScroll-2){bar.classList.remove('is-hidden');}
+ lastNotifScroll=current;
+},true);
 document.addEventListener('change',e=>{const t=e.target;if(['pimg','f1','f2'].includes(t.id)&&t.files&&t.files[0]){setFile(t.id,t.files[0]);return}if((t.id==='avc'||t.id==='avg')&&t.files&&t.files[0]){const o=$(t.id==='avc'?'avg':'avc');if(o)o.value='';const a=$('avp');if(a&&a.firstChild){a.firstChild.textContent='';a.firstChild.style.background="url('"+URL.createObjectURL(t.files[0])+"') center/cover no-repeat"}}});
 const tabLoad={home:loadFeed,forum:loadForum,edu:loadEdu,alerts:loadNotes,prof:loadProf};
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.k)S.reg[t.dataset.k]=t.value;if(t.dataset.k==='ptext'){const c=$('pcnt');if(c)c.textContent=t.value.length+'/2000'}if(t.id==='sq')findSch(t.value).then(showRes)});
