@@ -606,7 +606,15 @@ async function autoRefresh(){
  if(S.scr!=='app'||document.hidden)return;
  try{
   const {data}=await sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(40);
-  if(data){const k=l=>l.map(x=>x.id+(x.read_at?'r':'u')).join();if(k(data)!==k(S.notes)){S.notes=data;await nameActors();if(!typing())render()}}
+  if(data){
+ const k=l=>l.map(x=>x.id+(x.read_at?'r':'u')).join();
+ if(k(data)!==k(S.notes)){
+  S.notes=data;
+  await nameActors();
+  if(notifModule)notifModule.hydrate(data);
+  if(!typing())render();
+ }
+  }
   const m=document.querySelector('main');
   if(S.tab==='home'&&!S.single&&!S.pview&&!S.svw&&!S.sheet&&!S.ep&&!S.ap&&!S.dm&&!S.drawer&&m&&m.scrollTop<40&&!typing()&&!Object.values(S.open).some(Boolean))await loadFeed(true)
  }catch(e){}
