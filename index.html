@@ -384,7 +384,7 @@ async function loadForum(){
  S.an=1;render()}
 async function loadEdu(){const {data}=await sb.from('education_updates').select('*').eq('status','published').order('created_at',{ascending:false}).limit(40);S.upd=data||[];S.an=1;render()}
 async function nameActors(){const ids=[...new Set(S.notes.map(n=>n.actor_id).filter(Boolean))].filter(i=>!(i in S.names));if(ids.length){const {data:p}=await sb.from('profiles').select('id,full_name').in('id',ids);(p||[]).forEach(x=>S.names[x.id]=x.full_name)}}
-async function loadNotes(){const {data}=await sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(40);S.notes=data||[];await nameActors();S.an=1;render()}
+async function loadNotes(){if(!notifModule)return;await notifModule.load(200);S.an=1;render()}
 async function loadProf(){const [s,p]=await Promise.all([sb.from('profile_stats').select('*').eq('id',S.me.id).single(),sb.from('feed_posts').select('*').eq('author_id',S.me.id).order('created_at',{ascending:false}).limit(30)]);S.stats=s.data;S.myposts=p.data||[];S.an=1;render();loadAvs(S.myposts.map(x=>x.author_id))}
 
 /* ---------- views ---------- */
